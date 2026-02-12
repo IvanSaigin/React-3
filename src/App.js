@@ -1,24 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+
+const mode = process.env.REACT_APP_CALC_MODE_AST === 'true';
+
+const Calculate = React.lazy(() => {
+
+  if (mode === true) { // или просто if (mode)
+    return import('./ASTCalculate'); // с большой буквы!
+  } else {
+    return import('./SimpleCalculate'); // с большой буквы!
+  }
+});
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <React.Suspense fallback={<div>Загрузка...</div>}>
+      <Calculate />
+    </React.Suspense>
   );
 }
 
